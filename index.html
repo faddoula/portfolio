@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fadel Saleh · Portfolio</title>
+<meta name="description" content="Engineering portfolio: Final Year Project, internship, projects and highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --bg:#f6f6f6; --side:#ffffff; --card:#ffffff; --text:#3c3c3c; --muted:#7a7a7a;
+  --heading:#1f1f1f; --border:#e6e6e6; --accent:#7b1e3a; --accent-soft:#f6e9ed;
+  --tag-bg:#f0f0f0; --todo-bg:#fff6cc; --todo-text:#6b5600; --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --side:#1e2026; --card:#1e2026; --text:#d4d4d4; --muted:#9a9a9a;
+    --heading:#f2f2f2; --border:#2d3038; --accent:#e07a98; --accent-soft:#3a2129;
+    --tag-bg:#2a2d35; --todo-bg:#3a3315; --todo-text:#f0d878; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171b; --side:#1e2026; --card:#1e2026; --text:#d4d4d4; --muted:#9a9a9a;
+  --heading:#f2f2f2; --border:#2d3038; --accent:#e07a98; --accent-soft:#3a2129;
+  --tag-bg:#2a2d35; --todo-bg:#3a3315; --todo-text:#f0d878; --shadow:none;
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Open Sans",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:Lato,"Open Sans",sans-serif;color:var(--heading);line-height:1.3}
+h1{font-size:1.9rem;margin:0 0 .4rem}
+h2{font-size:1.35rem;margin:2rem 0 .6rem}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+img{max-width:100%;display:block}
+
+/* ============ LAYOUT (sidebar + content, Anatole-style) ============ */
+.sidebar{position:fixed;inset:0 auto 0 0;width:38%;max-width:420px;background:var(--side);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:2rem}
+.avatar{width:130px;height:130px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font:700 2.4rem Lato,sans-serif;overflow:hidden;margin-bottom:1.2rem}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.site-title{font:700 1.6rem Lato,sans-serif;color:var(--heading);margin:0}
+.tagline{color:var(--muted);margin:.4rem 0 1.2rem;max-width:280px}
+.socials{display:flex;gap:.9rem;justify-content:center;margin-bottom:1.5rem}
+.socials a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--tag-bg);color:var(--text)}
+.socials a:hover{background:var(--accent);color:#fff;text-decoration:none}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.side-foot{position:absolute;bottom:1.2rem;font-size:.8rem;color:var(--muted)}
+
+.main{margin-left:min(38%,420px);min-height:100vh;display:flex;flex-direction:column}
+.topnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:flex-end;gap:.2rem;padding:.6rem 2rem;flex-wrap:wrap}
+.topnav a{color:var(--text);font:600 .78rem "Open Sans",sans-serif;text-transform:uppercase;
+  letter-spacing:.08em;padding:.45rem .7rem;border-radius:4px}
+.topnav a:hover{text-decoration:none;color:var(--accent)}
+.topnav a.active{color:var(--accent);background:var(--accent-soft)}
+.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:50%;
+  width:34px;height:34px;cursor:pointer;margin-left:.5rem;display:grid;place-items:center}
+.theme-btn svg{width:16px;height:16px;fill:currentColor}
+.content{padding:2.5rem 2rem 3rem;max-width:860px;width:100%;flex:1}
+footer{padding:1.2rem 2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* ============ PAGES ============ */
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.eyebrow{font:700 .75rem "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.08rem;color:var(--muted);margin-top:0}
+
+/* post-list entries (like the reference homepage) */
+.entry{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.4rem 1.6rem;
+  margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.entry h3{margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.03em;font-size:1rem}
+.entry h3 a{color:var(--heading)}
+.entry h3 a:hover{color:var(--accent);text-decoration:none}
+.entry p{margin:.2rem 0 .8rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;font-size:.82rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{background:var(--tag-bg);border-radius:3px;padding:.1rem .5rem;font-size:.75rem;color:var(--text)}
+.cat{color:var(--accent);font-weight:600}
+.status{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  padding:.1rem .5rem;border-radius:3px;background:var(--accent-soft);color:var(--accent)}
+
+/* project cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;background:var(--tag-bg);display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1rem;text-transform:uppercase;letter-spacing:.03em}
+.card-body p{margin:0;font-size:.92rem}
+.card-body .more{margin-top:auto;font-weight:600;font-size:.88rem}
+
+/* reflection blocks */
+.block{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:6px;padding:1.1rem 1.4rem;margin:1rem 0;box-shadow:var(--shadow)}
+.block h3{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:1.2rem 0}
+.fact{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem}
+.fact span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.fact strong{color:var(--heading);font-weight:600}
+.artifacts{list-style:none;padding:0;margin:.6rem 0}
+.artifacts li{display:flex;gap:.6rem;align-items:baseline;padding:.55rem 0;border-bottom:1px dashed var(--border)}
+.artifacts li::before{content:"↗";color:var(--accent);font-weight:700}
+.back{display:inline-block;margin-bottom:1rem;font-size:.88rem;font-weight:600}
+.media{aspect-ratio:16/9;background:var(--tag-bg);border-radius:6px;display:grid;place-items:center;
+  color:var(--muted);margin:1rem 0;border:1px dashed var(--border);overflow:hidden}
+.timeline{border-left:2px solid var(--border);margin:1rem 0 1rem .4rem;padding-left:1.3rem}
+.timeline .t{position:relative;margin-bottom:1.1rem}
+.timeline .t::before{content:"";position:absolute;left:-1.72rem;top:.45rem;width:11px;height:11px;
+  border-radius:50%;background:var(--accent)}
+.timeline .when{font-size:.8rem;color:var(--muted);font-weight:600}
+.cta{display:inline-block;background:var(--accent);color:#fff;padding:.55rem 1.1rem;border-radius:4px;font-weight:600;font-size:.9rem}
+.cta:hover{text-decoration:none;opacity:.9}
+.cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+/* placeholder highlight — delete the class once you fill text in */
+.todo{background:var(--todo-bg);color:var(--todo-text);border-radius:3px;padding:0 .25rem}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .sidebar{position:static;width:100%;max-width:none;border-right:0;border-bottom:1px solid var(--border);padding:2rem 16px 1.5rem}
+  .side-foot{display:none}
+  .main{margin-left:0}
+  .topnav{justify-content:center;padding:.5rem 16px}
+  .content{padding:1.8rem 16px 2.5rem}
+  footer{padding:1rem 16px}
+  .avatar{width:100px;height:100px;font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <!-- To add a photo, replace the initials with: <img src="images/profile.jpg" alt="Photo of Fadel Saleh"> -->
+  <div class="avatar">FS</div>
+  <h1 class="site-title"><a href="#home" style="color:inherit">Fadel Saleh</a></h1>
+  <p class="tagline">Computer and Communications Engineering student · American University of Beirut (MSFEA)</p>
+  <div class="tags" style="justify-content:center"><span class="tag">Cybersecurity</span><span class="tag">Digital Forensics</span><span class="tag">Networking</span></div>
+  <div class="side-foot">© <span class="yr"></span> Fadel Saleh</div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+  <nav class="topnav" aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#fyp">FYP</a>
+    <a href="#internship">Internship</a>
+    <a href="#projects">Projects</a>
+    <a href="#growth">Reflection</a>
+    <a href="#about">About</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A5.5 5.5 0 0 1 13.4 3.1 9 9 0 0 0 12 3z"/></svg>
+    </button>
+  </nav>
+
+  <main class="content">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="page" id="page-home">
+    <p class="eyebrow">Engineering Portfolio</p>
+    <h1>Hi, I'm Fadel Saleh.</h1>
+    <p class="lead">I am a Computer and Communications Engineering student at AUB, passionate about cybersecurity and networking. My work centres on digital forensics and incident response, and on using small local AI models to make investigations faster without giving up privacy.</p>
+
+    <h2>Explore my work</h2>
+    <article class="entry">
+      <h3><a href="#fyp">Final Year Project</a></h3>
+      <p>Evidence-Ledger Responder: coverage-enforced incident response with small local language models.</p>
+      <div class="meta"><span>2026–2027</span><span class="cat">FYP</span><div class="tags"><span class="tag">Incident Response</span><span class="tag">Local LLMs</span><span class="tag">Python</span></div></div>
+    </article>
+    <article class="entry">
+      <h3><a href="#internship">Internship</a></h3>
+      <p>AI and Workflow Engineer at EDM, building AI workflows for the company's day-to-day operations.</p>
+      <div class="meta"><span>Summer 2026</span><span class="cat">Internship</span><div class="tags"><span class="tag">AI Workflows</span><span class="tag">Automation</span></div></div>
+    </article>
+    <article class="entry">
+      <h3><a href="#projects">Projects</a></h3>
+      <p>A DFIR disk investigation, a home network ad-blocker, and an online racing game, each with a short reflection.</p>
+      <div class="meta"><span class="cat">Projects</span><span>3 projects</span></div>
+    </article>
+    <article class="entry">
+      <h3><a href="#growth">Reflection &amp; Growth</a></h3>
+      <p>How these experiences connect, what I learned about myself, and where I am heading.</p>
+      <div class="meta"><span class="cat">Reflection</span></div>
+    </article>
+  </section>
+
+  <!-- ===================== FYP ===================== -->
+  <section class="page" id="page-fyp">
+    <p class="eyebrow">Final Year Project · Project 74</p>
+    <h1>Evidence-Ledger Responder</h1>
+    <p class="lead">Coverage-enforced incident response with small local language models: an AI investigator that has to show where it looked and prove every claim, while running fully offline.</p>
+
+    <div class="facts">
+      <div class="fact"><span>Team</span><strong>Theodore Al Sammour, Jad Eido, Yann Miguel Rezk, Fadel Saleh</strong></div>
+      <div class="fact"><span>Advisor</span><strong>Dr. Khaled Dassouki</strong></div>
+      <div class="fact"><span>My role</span><strong>Research &amp; motivation, proof checker, plan builder</strong></div>
+      <div class="fact"><span>Duration</span><strong>Fall 2026 – Spring 2027</strong></div>
+    </div>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">OpenCode</span><span class="tag">Docker</span><span class="tag">SecRespond</span><span class="tag">Linux forensics</span></div>
+
+    <h2>The problem</h2>
+    <p>Digital forensics and incident response (DFIR) means finding out what an attacker did on a machine and fixing it. Automating it with AI saves time, but sending evidence to a cloud model like ChatGPT or Claude means the data leaves the company, which many organisations cannot accept. Small models that run offline on a laptop keep data in house, but they struggle with long, multi-step investigations: they skip places, make claims with no evidence, and can be misled by text an attacker plants in files.</p>
+
+    <h2>Our approach</h2>
+    <p>Instead of trusting the model to decide what to inspect, code does the investigating. Python collectors read a read-only disk snapshot (cron, systemd, SSH keys, shell history, logs) and record every finding in an <strong>evidence ledger</strong> with its path, SHA-256 hash and status. A model of 20B parameters or less reads the compact ledger and writes the reports. A <strong>coverage gate</strong> refuses to finish while any required area is unchecked, a <strong>proof checker</strong> flags any claim that is not backed by ledger evidence, and a <strong>plan builder</strong> produces remediation steps that each come with a verification check, flagging destructive commands.</p>
+    <p>The design follows ISO/IEC 27037 and 27035-1 and NIST SP 800-61r3 and 800-86 as guidance.</p>
+
+    <h2>Results so far (Fall 2026)</h2>
+    <div class="facts">
+      <div class="fact"><span>Attempts run</span><strong>83 across 8 models</strong></div>
+      <div class="fact"><span>Best detection</span><strong>63% (Qwen3.5 9B)</strong></div>
+      <div class="fact"><span>Best plan score</span><strong>39%</strong></div>
+      <div class="fact"><span>Runs scored</span><strong>30 complete runs</strong></div>
+    </div>
+    <p>Our baseline showed that, without a harness, no small model averaged above the 70% "strong" level. Most runs built reports from alerts alone without reading the disk, some contained fabricated or empty reports, and one remediation plan would have deleted every cron entry of a user. Every failure type we observed maps to a component of the Evidence-Ledger Responder, which we build and evaluate in Spring 2027.</p>
+
+    <h2>My contribution</h2>
+    <p>I researched and presented the motivation, technical background and gap in the literature, reviewing work on LLMs in forensics, incident response benchmarks, investigation agents, evidence grounding and planted-text attacks. I tested several small local models during the baseline stage and am working on the harness that runs them. In Spring 2027 I own the proof checker and plan builder, and share the baselines, evaluation scripts and planted-text tests.</p>
+
+    <h2>Reflection</h2>
+    <div class="block"><h3>What I learned</h3><p>A complete-looking answer is not a correct one: two "complete" runs held empty reports and still passed a naive completion check. I learned to define success by evidence, not by output, and to report negative results openly. The literature review also taught me how to find a real gap and narrow a claim when prior work already covers part of it.</p></div>
+    <div class="block"><h3>Connection to coursework &amp; practice</h3><p>The ledger applies what I learned in EECE 503O about evidence integrity: read-only images, SHA-256 hashing and documenting every artifact, the same practice behind ISO/IEC 27037. The collectors target the persistence locations we studied in forensic labs, and the design tackles real constraints like hardware limits, licensing and safety.</p></div>
+    <div class="block"><h3>Other perspectives</h3><p>Our advisor pointed us to SecRespond, which reshaped the project. Splitting the baseline across four teammates showed how different setups change results, so we now plan to rerun under one standard setup. We also designed for the analyst who will rely on the tool: a human reviews every finding, and nothing is remediated automatically.</p></div>
+  </section>
+
+  <!-- ===================== INTERNSHIP ===================== -->
+  <section class="page" id="page-internship">
+    <p class="eyebrow">Internship</p>
+    <h1>AI and Workflow Engineer · EDM</h1>
+    <p class="lead">I worked on the AI team, building workflows that support the company's day-to-day work.</p>
+
+    <h2>What I worked on</h2>
+    <div class="timeline">
+      <div class="t"><div class="when">Weeks 1–2</div>Learned Noria and Odoo, the platforms the company runs on.</div>
+      <div class="t"><div class="when">Weeks 3–6</div>Built an AI workflow for email management and an AI workflow for translation.</div>
+      <div class="t"><div class="when">Weeks 7–8</div>Delivered two workflows that work reliably in the company's context.</div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="page" id="page-projects">
+    <p class="eyebrow">Projects</p>
+    <h1>Selected Projects</h1>
+    <p class="lead">Course and personal projects. Open each one for details and a reflection.</p>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <!-- Project detail pages are generated from the PROJECTS list in the script below -->
+  <section class="page" id="page-project"></section>
+
+  <!-- ===================== REFLECTION & GROWTH ===================== -->
+  <section class="page" id="page-growth">
+    <p class="eyebrow">Reflection &amp; Growth</p>
+    <h1>Looking Back, Looking Forward</h1>
+    <p class="lead">How my FYP, internship and projects fit together, and what I'm taking with me.</p>
+
+    <h2>Strengths</h2>
+    <div class="block">
+      <p><strong>Verifying before concluding.</strong> In the DFIR case, a carved JPEG and a SetMACE-like timestamp pattern both looked suspicious. Instead of reporting them, I matched the JPEG by SHA-256 to a Windows theme cache image and explained the timestamps as a zip-extraction artifact.</p>
+      <p><strong>Hands-on systems and networking.</strong> I rerouted my home network through a Raspberry Pi 5 running Pi-hole on my own, and built the networking side of an online racing game in EECE 350.</p>
+      <p><strong>Research and communication.</strong> For my FYP I reviewed the literature on AI in incident response and presented the motivation, background and research gap at our fall presentation.</p>
+    </div>
+
+    <h2>Challenges</h2>
+    <div class="block">
+      <p><strong>Turning large amounts of data into a clear answer.</strong> A super timeline of 1.3 million events, or dozens of model runs, can bury the finding that matters. I learned to start from a question, narrow the window, and only then dig into the detail.</p>
+      <p><strong>Depending on other people's work.</strong> In both the DFIR case and the FYP, my results relied on teammates' evidence, and differences in how we each ran things made results harder to compare. I now push for shared, documented setups from the start.</p>
+    </div>
+
+    <h2>Connecting the experiences</h2>
+    <div class="block"><p>My experiences built on each other. EECE 350 and the Pi-hole project gave me a working understanding of networks, which helped me read attacker activity like SSH brute force and SMB access to a remote share. EECE 503O taught me evidence integrity and timeline analysis, which became the evidence ledger at the core of my FYP. At my internship at EDM, I built AI workflows that had to work reliably in a real company, which shaped how I think about wrapping a model in code that keeps it on track. Together they led to my FYP: using AI for forensics while respecting privacy, safety and the analyst who has to trust the result.</p></div>
+
+    <h2>Applying a lesson to a new situation</h2>
+    <div class="block"><p>In the DFIR case I learned that every claim must trace back to evidence. When we tested small AI models in my FYP, I saw them break exactly that rule: making claims with no evidence and saying a file was missing because the listing hid dot folders. I turned the lesson into a design: the proof checker I am building flags any claim not backed by the evidence ledger, the same check I applied by hand in the forensic case.</p></div>
+
+    <h2>Where I'm heading</h2>
+    <div class="block"><p>I want to build a career in cybersecurity, focused on digital forensics and incident response. Organisations increasingly want AI to speed up investigations without sending sensitive data to the cloud, and my FYP sits right at that point. The habits I built here (preserving evidence, proving every claim, and designing tools people can trust) are the ones I will carry into that work.</p></div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="page" id="page-about">
+    <p class="eyebrow">About</p>
+    <h1>About Me</h1>
+    <p class="lead">I'm Fadel Saleh, a Computer and Communications Engineering student at the American University of Beirut. I like understanding how systems really work, and what happens when someone breaks into them.</p>
+
+    <h3>Education</h3>
+    <div class="timeline">
+      <div class="t"><div class="when">2023 – 2027</div><strong>B.E. in Computer and Communications Engineering</strong>, American University of Beirut<br>Relevant coursework: EECE 503O (Digital Forensics), EECE 503M, EECE 350 (Computer Networks), EECE 501 (Final Year Project)</div>
+    </div>
+
+    <h3>Skills</h3>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Digital forensics</span><span class="tag">Incident response</span><span class="tag">FTK Imager</span><span class="tag">Sleuth Kit</span><span class="tag">Plaso</span><span class="tag">Linux</span><span class="tag">Networking &amp; DNS</span><span class="tag">Raspberry Pi</span><span class="tag">Docker</span><span class="tag">Ollama &amp; local LLMs</span><span class="tag">AI workflows</span></div>
+
+    <h3>What I care about</h3>
+    <p>Security that respects privacy, and tools whose conclusions can be checked. Whether it's a forensic report or an AI agent's output, I care that every claim can be traced back to real evidence.</p>
+  </section>
+
+  </main>
+
+  <footer>
+    <span>© <span class="yr"></span> Fadel Saleh</span>
+    <span>FYP Digital Portfolio · MSFEA, American University of Beirut</span>
+  </footer>
+</div>
+
+<script>
+/* ============ EDIT YOUR PROJECTS HERE ============
+   Add as many as you like (at least 3 required).
+   Each one gets its own page automatically at #project-<id>. */
+const PROJECTS = [
+  { id:"1", title:"Racing Rush", course:"EECE 350",  status:"Finished",
+    summary:"A multiplayer online racing game built entirely in Python.", image:"", tags:["Python","Networking","Client-server"],
+    overview:"An online racing game built entirely in Python to put the networking concepts from EECE 350 into practice: players connect over the network and race against each other in real time.",
+    role:"Team of 4. I contributed about a quarter of the work.",
+    learned:"Networking concepts look simple on paper, but a real-time game exposes every delay and dropped message. I learned how a client and server keep game state in sync and how to debug problems that only appear when several players are connected.",
+    connection:"The project applied EECE 350 material directly, turning lecture concepts into a working networked application. That understanding later helped me with the Pi-hole project and with reading network activity in forensic investigations." },
+  { id:"2", title:"Network-Wide Ad Blocking with Pi-hole", course:"Personal project", date:"2025", status:"Finished",
+    summary:"Routed my home Wi-Fi traffic through a Raspberry Pi 5 running Pi-hole to filter ads for every device on the network.", image:"", tags:["Raspberry Pi 5","Pi-hole","DNS","Home Networking"],
+    overview:"Ads and trackers show up on every device on a home network, and blocking them device by device does not scale. I set up a Raspberry Pi 5 running Pi-hole and rewired my home Wi-Fi so that traffic goes through it, letting Pi-hole filter ad and tracker domains for the whole network at once.",
+    role:"Solo project. I set up the Raspberry Pi 5, installed and configured Pi-hole, and changed the home network configuration so all Wi-Fi traffic passes through the Pi.",
+    learned:"I learned how DNS resolution works in practice and what it takes to route an entire network's traffic through a single device, including how one misconfiguration can affect every device in the house.",
+    connection:"The project put networking concepts from EECE 350, such as DNS and routing, to work on a real network instead of a lab setup.",
+    perspectives:"Because everyone at home depended on the network, the Pi had to stay reliable: any downtime meant no internet for the whole household. That pushed me to think like a network administrator, balancing aggressive ad blocking against keeping everyday sites and apps working for other users." },
+  { id:"3", title:"Windows Disk Forensics Investigation", course:"EECE 503O · DFIR Case 3", date:"Fall 2026", status:"Finished",
+    summary:"Investigated a Windows 10 disk image (E01) from a suspected insider incident and reconstructed what happened during the incident window.", image:"", tags:["DFIR","NTFS","Plaso","Sleuth Kit","FTK Imager"],
+    overview:"Our team of four received a Windows 10 disk image (E01) from a suspected insider incident. We verified the image hashes and documented the chain of custody, carved unallocated space with Sleuth Kit and PhotoRec (164 executables and 1 JPEG), and built a Plaso super timeline of about 1.3 million events. Narrowing it to the incident window of 15 Feb 2019, 04:18 to 05:34 UTC showed an account being created, SMB access to a remote share, tools executed from that share, and files copied. Tools: FTK Imager, Sleuth Kit, PhotoRec, Plaso/log2timeline, Timeline Explorer, and MFT/USN parsers.",
+    role:"Team of 4. I covered evidence integrity, NTFS analysis and file carving, $MFT timestamp analysis, image artifact attribution, the super timeline, and the main finding. I matched the carved JPEG by SHA-256 to a Windows theme cache image in a user profile, showing it was not a case file. I also compared $STANDARD_INFORMATION and $FILE_NAME times against the USN journal: there was no timestomping on the examined files, and the apparent SetMACE pattern was explained by zip extraction.",
+    learned:"Evidence that looks suspicious needs to be verified before it becomes a finding. The carved JPEG and the SetMACE-like timestamps both looked meaningful at first, but hashing and cross-checking against the USN journal showed benign explanations. I also learned how to cut a timeline of over a million events down to the few that tell the story of an incident.",
+    connection:"The case applied the 503O labs directly: forensic imaging and hashing, NTFS and the MFT, Windows artifacts, and timeline analysis. It also connects to my FYP: filtering 1.3 million events by hand showed me why automated, privacy-preserving forensic triage with local AI models is worth building.",
+    perspectives:"We split the investigation across the four of us: I took evidence integrity, carving, $MFT timestamp analysis, image attribution, the super timeline and the main finding, while my teammates covered the remaining parts of the case. Because each finding depended on someone else's evidence, we had to document our work clearly enough for the others to verify and build on it, the same way a real DFIR team hands off a case." }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Text still wrapped in [brackets] is highlighted so you can spot unfilled placeholders.
+const fill = s => s == null ? "" : /^\[.*\]$/.test(s) ? `<span class="todo">${esc(s)}</span>` : esc(s);
+const tagsHtml = t => `<div class="tags">${(t || []).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`;
+
+document.getElementById("projectGrid").innerHTML = PROJECTS.map(p => `
+  <article class="card">
+    <a class="thumb" href="#project-${p.id}">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">` : esc(p.tags && p.tags[0] || "")}</a>
+    <div class="card-body">
+      <div class="meta"><span class="status">${esc(p.status)}</span><span>${fill(p.course)}</span></div>
+      <h3><a href="#project-${p.id}" style="color:inherit">${fill(p.title)}</a></h3>
+      <p>${fill(p.summary)}</p>
+      ${tagsHtml(p.tags)}
+      <a class="more" href="#project-${p.id}">Read more →</a>
+    </div>
+  </article>`).join("");
+
+function renderProject(p){
+  document.getElementById("page-project").innerHTML = `
+    <a class="back" href="#projects">← All projects</a>
+    <p class="eyebrow">Project</p>
+    <h1>${fill(p.title)}</h1>
+    <div class="meta" style="margin-bottom:.8rem"><span class="status">${esc(p.status)}</span><span>${fill(p.course)}</span>${p.date ? `<span>${fill(p.date)}</span>` : ""}</div>
+    ${tagsHtml(p.tags)}
+    ${p.image ? `<div class="media"><img src="${esc(p.image)}" alt="${esc(p.title)}"></div>` : ""}
+    <h2>Overview</h2><p>${fill(p.overview)}</p>
+    <h2>My role</h2><p>${fill(p.role)}</p>
+    <h2>Reflection</h2>
+    ${p.learned ? `<div class="block"><h3>What I learned</h3><p>${fill(p.learned)}</p></div>` : ""}
+    ${p.connection ? `<div class="block"><h3>Connection to coursework &amp; practice</h3><p>${fill(p.connection)}</p></div>` : ""}
+    ${p.perspectives ? `<div class="block"><h3>Other perspectives</h3><p>${fill(p.perspectives)}</p></div>` : ""}`;
+}
+
+/* ============ ROUTER ============ */
+function route(){
+  const h = (location.hash || "#home").slice(1);
+  let page = h, navKey = h;
+  if (h.startsWith("project-")) {
+    const p = PROJECTS.find(x => "project-" + x.id === h);
+    if (p) { renderProject(p); page = "project"; navKey = "projects"; } else { page = navKey = "projects"; }
+  }
+  if (!document.getElementById("page-" + page)) page = navKey = "home";
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + page));
+  document.querySelectorAll(".topnav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + navKey));
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ============ THEME TOGGLE ============ */
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch(e){}
+document.getElementById("themeBtn").onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch(e){}
+};
+document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
